@@ -1,0 +1,7 @@
+Cargo.lock
+target
+
+# https://adventofcode.com/2026/about
+# If you're posting a code repository somewhere, please don't include parts of Advent of Code like the puzzle text or your inputs
+input.txt
+!template/src/input/input.txt
