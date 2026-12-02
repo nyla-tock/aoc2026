@@ -9,14 +9,14 @@ macro_rules! test_and_bench {
 
                     #[test]
                     fn test() {
-                        let input = include_str!(concat!("input/", stringify!($filename), ".txt"));
+                        let input = include_str!(concat!("input/", stringify!($filename), ".txt")).trim();
                         let solution = $function_call(input);
                         assert_eq!(solution, $expected);
                     }
 
                     #[bench]
                     fn bench(b: &mut Bencher) {
-                        let input = include_str!(concat!("input/", stringify!($filename), ".txt"));
+                        let input = include_str!(concat!("input/", stringify!($filename), ".txt")).trim();
 
                         b.iter(|| {
                             _ = $function_call(black_box(input));

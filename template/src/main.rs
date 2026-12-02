@@ -3,7 +3,7 @@
 extern crate test;
 
 fn main() {
-    let input: &str = include_str!("input/input.txt");
+    let input: &str = include_str!("input/input.txt").trim();
     let part_one_solution = part_one(input);
     println!("part one solution: {part_one_solution}");
 

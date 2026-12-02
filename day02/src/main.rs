@@ -3,7 +3,7 @@
 extern crate test;
 
 fn main() {
-    let input: &str = include_str!("input/input.txt");
+    let input: &str = include_str!("input/input.txt").trim();
     let part_one_solution = part_one(input);
     println!("part one solution: {part_one_solution}");
 
@@ -26,7 +26,7 @@ fn get_num(c: char) -> usize {
 fn part_one(input: &str) -> usize {
     let mut position = 0;
 
-    for c in input.trim().chars() {
+    for c in input.chars() {
         position += 1;
 
         // avoid underflow
@@ -37,7 +37,7 @@ fn part_one(input: &str) -> usize {
 }
 
 fn part_two(input: &str) -> usize {
-    let mut chars = input.trim().chars().collect::<Vec<char>>();
+    let mut chars = input.chars().collect::<Vec<char>>();
     
     chars.sort_by_key(|&c| if c == 'r' { 0 } else { 6 - get_num(c) });
 
