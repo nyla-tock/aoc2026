@@ -26,14 +26,14 @@ mod tests {
     test_and_bench!(
         part_one {
             given_p1_1 => 0,
-//            input => 0,
+            // input => 0,
         }
     );
 
     test_and_bench!(
         part_two {
             given_p1_1 => 0,
- //           input => 0,
+            // input => 0,
         }
     );
 }

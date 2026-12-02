@@ -19,7 +19,7 @@ fn get_num(c: char) -> usize {
         'g' => 3,
         'b' => 4,
         'v' => 5,
-        _ => panic!("{c} is not a valid character")
+        _ => panic!("{c} is not a valid character"),
     }
 }
 
@@ -38,7 +38,7 @@ fn part_one(input: &str) -> usize {
 
 fn part_two(input: &str) -> usize {
     let mut chars = input.chars().collect::<Vec<char>>();
-    
+
     chars.sort_by_key(|&c| if c == 'r' { 0 } else { 6 - get_num(c) });
 
     let input = chars.iter().collect::<String>();

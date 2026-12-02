@@ -22,14 +22,23 @@ fn get_sorted(input: &str) -> Vec<(usize, usize)> {
         buckets[num] += 1;
     }
 
-    let mut output = buckets.into_iter().enumerate().filter(|p| p.1 != 0).collect::<Vec<(usize,usize)>>();
+    let mut output = buckets
+        .into_iter()
+        .enumerate()
+        .filter(|p| p.1 != 0)
+        .collect::<Vec<(usize, usize)>>();
     output.sort_by_key(|k| k.1);
 
     output
 }
 
 fn part_one(input: &str) -> usize {
-    get_sorted(input).into_iter().rev().take(3).map(|p| p.0).product()
+    get_sorted(input)
+        .into_iter()
+        .rev()
+        .take(3)
+        .map(|p| p.0)
+        .product()
 }
 
 fn part_two(input: &str) -> usize {
