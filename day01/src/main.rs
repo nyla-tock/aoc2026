@@ -14,10 +14,9 @@ fn main() {
 }
 
 fn get_sorted(input: &str) -> Vec<(usize, usize)> {
-    // all inputs fit in 3 digits
     let nums = parse_lines::<usize>(input);
 
-    let mut buckets = [0usize; 1000];
+    let mut buckets = vec![0; *nums.iter().max().unwrap() + 1];
 
     for num in nums {
         buckets[num] += 1;
