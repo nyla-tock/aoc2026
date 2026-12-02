@@ -42,14 +42,14 @@ mod tests {
 
     test_and_bench!(
         part_one {
-            small => 186276,
+            given_p1_1 => 186276,
             input => 59343240,
         }
     );
 
     test_and_bench!(
         part_two {
-            small => 193050,
+            given_p1_1 => 193050,
             input => 305154080,
         }
     );
