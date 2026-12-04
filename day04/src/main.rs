@@ -13,42 +13,31 @@ fn main() {
     println!("part two solution: {part_two_solution}");
 }
 
-fn part_one(input: &str) -> usize {
-    let input = parse_lines::<String>(input);
+fn parse_line(input: &str) -> usize {
+    'outer: for size in 1..=input.len() {
+        let mut label = vec!['?'; size];
 
-    let mut works_total = 0;
+        for (i, c) in input.chars().enumerate().filter(|(_, c)| *c != '?') {
+            let label_pos = i % size;
 
-    for line in input {
-        for size in 1..=line.len() {
-            let mut label = vec!['?'; size];
-
-            let mut works = true;
-            for (i, c) in line.chars().enumerate() {
-                if c == '?' {
-                    continue;
-                }
-
-                let label_pos = i % size;
-
-                if label[label_pos] == '?' {
-                    label[label_pos] = c;
-                    continue;
-                }
-
-                if label[label_pos] != c {
-                    works = false;
-                    break;
-                }
-            }
-
-            if works {
-                works_total += size;
-                break;
+            if label[label_pos] == '?' {
+                label[label_pos] = c;
+            } else if label[label_pos] != c {
+                continue 'outer;
             }
         }
+
+        return size;
     }
 
-    works_total
+    panic!("No match found");
+}
+
+fn part_one(input: &str) -> usize {
+    parse_lines::<String>(input)
+        .iter()
+        .map(|l| parse_line(l))
+        .sum()
 }
 
 fn part_two(input: &str) -> usize {
