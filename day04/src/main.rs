@@ -30,7 +30,7 @@ fn parse_line(input: &str) -> usize {
         return size;
     }
 
-    panic!("No match found");
+    unreachable!();
 }
 
 fn part_one(input: &str) -> usize {
