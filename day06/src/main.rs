@@ -2,8 +2,6 @@
 
 extern crate test;
 
-use std::cmp::Reverse;
-use std::collections::BinaryHeap;
 use utils::parsing::parse_lines;
 
 fn main() {
@@ -16,28 +14,6 @@ fn main() {
         "part two solution: {},{}",
         part_two_solution.0, part_two_solution.1
     );
-}
-
-struct NumberedID(usize, usize);
-
-impl PartialEq for NumberedID {
-    fn eq(&self, other: &Self) -> bool {
-        self.1 == other.1
-    }
-}
-
-impl Eq for NumberedID {}
-
-impl PartialOrd for NumberedID {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for NumberedID {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.1.cmp(&other.1)
-    }
 }
 
 fn parse_line(input: &str) -> (usize, Vec<usize>) {
@@ -77,63 +53,7 @@ fn get_connections(input: &str) -> Vec<Vec<usize>> {
     connections
 }
 
-fn part_one(input: &str) -> usize {
-    let connections = get_connections(input);
-
-    // find a corner or edge
-    let (corner_id, _) = connections
-        .iter()
-        .enumerate()
-        .find(|(_, v)| v.len() == 2 || v.len() == 3)
-        .unwrap();
-
-    let mut distances = vec![0usize; connections.len()];
-
-    // structure to prioritize edges closer to the edge
-    let mut queue: BinaryHeap<Reverse<NumberedID>> = BinaryHeap::new();
-
-    distances[corner_id] = 1;
-    queue.push(Reverse(NumberedID(corner_id, 1)));
-
-    while let Some(Reverse(NumberedID(id, distance))) = queue.pop() {
-        let connected = &connections[id];
-
-        for c in connected {
-            if distances[*c] == 0 {
-                distances[*c] = if connections[*c].len() < 4 {
-                    1
-                } else {
-                    distance + 1
-                };
-
-                queue.push(Reverse(NumberedID(*c, distances[*c])));
-            }
-        }
-    }
-
-    distances
-        .iter()
-        .enumerate()
-        .max_by(|x, y| x.1.cmp(y.1))
-        .unwrap()
-        .0
-}
-
-// needed because the test case has different targets than the actual input
-#[allow(clippy::type_complexity)]
-fn get_targets(
-    connections: &[Vec<usize>],
-) -> ((usize, usize), (usize, usize), (usize, usize), usize) {
-    if connections.len() < 20 {
-        // test case
-        ((11, 20), (10, 22), (12, 20), 7)
-    } else {
-        // input
-        ((47, 30), (29, 59), (56, 35), 2026)
-    }
-}
-
-fn part_two(input: &str) -> (usize, usize) {
+fn get_grid(input: &str) -> (Vec<Option<(usize, usize)>>, usize) {
     let connections = get_connections(input);
 
     // find a corner
@@ -188,7 +108,36 @@ fn part_two(input: &str) -> (usize, usize) {
         }
     }
 
-    let (reference1, reference2, reference3, final_id) = get_targets(&connections);
+    (coordinates, grid_size)
+}
+
+fn part_one(input: &str) -> usize {
+    let (grid, grid_size) = get_grid(input);
+    let target = (grid_size / 2, grid_size / 2);
+
+    grid.into_iter()
+        .enumerate()
+        .find(|(_, c)| if let Some(p) = c { *p == target } else { false })
+        .unwrap()
+        .0
+}
+
+// needed because the part 2 test case has different targets than the actual input
+#[allow(clippy::type_complexity)]
+fn get_targets(is_test: bool) -> ((usize, usize), (usize, usize), (usize, usize), usize) {
+    if is_test {
+        // test case
+        ((11, 20), (10, 22), (12, 20), 7)
+    } else {
+        // input
+        ((47, 30), (29, 59), (56, 35), 2026)
+    }
+}
+
+fn part_two(input: &str) -> (usize, usize) {
+    let (grid, grid_size) = get_grid(input);
+
+    let (reference1, reference2, reference3, final_id) = get_targets(grid.len() < 20);
 
     type Transformation = fn(Vec<Option<(usize, usize)>>, usize) -> Vec<Option<(usize, usize)>>;
 
@@ -208,7 +157,7 @@ fn part_two(input: &str) -> (usize, usize) {
     ];
 
     for symmetry in d4 {
-        let mut grid = coordinates.clone();
+        let mut grid = grid.clone();
         for function in symmetry {
             grid = function(grid, grid_size);
         }
